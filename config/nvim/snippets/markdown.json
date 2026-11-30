@@ -68,5 +68,17 @@
       "tdd:green-review"
     ],
     "body": "/tdd:green-review"
+  },
+  "Herdr Orchestration": {
+    "prefix": [
+      "herdr",
+      "herdr-orchestration"
+    ],
+    "body": [
+      "[[Herdr]]",
+      "",
+      "- 우측 Herdr Pane의 ${1|Claude Code,AGY,OMP|}에게 검토 받으며 진행",
+      "- 중요한 내용은 사용자에게 묻고 그 외에는 그냥 진행$0"
+    ]
   }
 }
