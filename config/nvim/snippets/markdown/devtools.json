@@ -1,0 +1,26 @@
+{
+  "devtools:issue": {
+    "prefix": "devtools:issue",
+    "body": "/devtools:issue"
+  },
+  "devtools:commit": {
+    "prefix": "devtools:commit",
+    "body": "/devtools:commit"
+  },
+  "devtools:explain": {
+    "prefix": "devtools:explain",
+    "body": "/devtools:explain"
+  },
+  "devtools:squash": {
+    "prefix": "devtools:squash",
+    "body": "/devtools:squash ${1:count} --groups ${2:groups}$0"
+  },
+  "devtools:debug-log": {
+    "prefix": "devtools:debug-log",
+    "body": "/devtools:debug-log"
+  },
+  "devtools:pr": {
+    "prefix": "devtools:pr",
+    "body": "/devtools:pr $0 --assignee iai6203"
+  }
+}

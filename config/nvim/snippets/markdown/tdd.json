@@ -1,0 +1,18 @@
+{
+  "tdd:test-list": {
+    "prefix": "tdd:test-list",
+    "body": "/tdd:test-list"
+  },
+  "tdd:readable-tests": {
+    "prefix": "tdd:readable-tests",
+    "body": "/tdd:readable-tests"
+  },
+  "tdd:green-handoff": {
+    "prefix": "tdd:green-handoff",
+    "body": "/tdd:green-handoff"
+  },
+  "tdd:green-review": {
+    "prefix": "tdd:green-review",
+    "body": "/tdd:green-review"
+  }
+}
