@@ -1,6 +1,6 @@
 {
-  "notion:guide": {
-    "prefix": "notion:guide",
+  "notion:snippet": {
+    "prefix": "notion:snippet",
     "body": [
       "[Notion 컨벤션]",
       "",
