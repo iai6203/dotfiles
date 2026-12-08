@@ -2,10 +2,10 @@
 
 ## Statusline
 
-주간/세션 사용량과 리셋 시각, 컨텍스트 사용률을 표시합니다.
+모델명(effort), 주간/세션 사용량과 리셋 시각, 컨텍스트 사용률을 표시합니다.
 
 ```
-week 56% (reset 10/18 14:06) session 12% (reset 02:46) ctx 42%
+Gemini4Neon(medium) week 56% (reset 10/18 14:06) session 12% (reset 02:46) ctx 42%
 ```
 
 ### Requirements

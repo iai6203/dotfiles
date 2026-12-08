@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Antigravity CLI status line: week N% (reset MM/DD HH:MM) session N% (reset HH:MM) ctx N%
+# Antigravity CLI status line: Model(effort) week N% (reset MM/DD HH:MM) session N% (reset HH:MM) ctx N%
 input=$(cat)
 
 fmt_iso() {
@@ -20,8 +20,11 @@ fmt_rel_sec() {
   date -d "@$target" "$fmt" 2>/dev/null || date -r "$target" "$fmt" 2>/dev/null
 }
 
-IFS=$'\t' read -r used week_frac week_reset week_sec five_frac five_reset five_sec < <(
+IFS=$'\t' read -r model effort used week_frac week_reset week_sec five_frac five_reset five_sec < <(
   printf '%s' "$input" | jq -r '
+    def non_empty:
+      if . == null then null else (tostring | if . == "" then null else . end) end;
+
     def pick_bucket($pat):
       ((.model.id // .model.display_name // "") | ascii_downcase) as $m
       | (if ($m | test("gemini")) then "gemini" elif ($m != "") then "3p" else "" end) as $pref
@@ -33,9 +36,25 @@ IFS=$'\t' read -r used week_frac week_reset week_sec five_frac five_reset five_s
          end)
       | .value // {};
 
-    pick_bucket("weekly|7d|seven") as $w
+    ((.model.display_name // .model.id // "") | tostring) as $raw_model
+    | (($raw_model | capture("^(?<name>.*?)\\s*\\((?<tag>[^)]+)\\)\\s*$")) // {name: $raw_model, tag: ""}) as $mp
+    | ($mp.name | gsub(" "; "") | non_empty) as $model
+    | (
+        ((.effort | if type == "object" then .level elif type == "string" then . else null end) | non_empty)
+        // (.reasoning_effort | non_empty)
+        // (.thinking_level | non_empty)
+        // ((.thinking | if type == "object" then .level elif type == "string" then . else null end) | non_empty)
+        // (.model.effort | non_empty)
+        // (.model.reasoning_effort | non_empty)
+        // (.model.thinking_level | non_empty)
+        // ($mp.tag | non_empty)
+      | if . != null then ascii_downcase else null end
+    ) as $effort
+    | pick_bucket("weekly|7d|seven") as $w
     | pick_bucket("5h|five") as $f
     | [
+        ($model // "-"),
+        ($effort // "-"),
         (.context_window.used_percentage // "-"),
         ($w.remaining_fraction // "-"),
         ($w.reset_time // "-"),
@@ -48,6 +67,12 @@ IFS=$'\t' read -r used week_frac week_reset week_sec five_frac five_reset five_s
 )
 
 parts=()
+
+if [ -n "$model" ] && [ "$model" != "-" ]; then
+  m="$model"
+  [ -n "$effort" ] && [ "$effort" != "-" ] && m="$m($effort)"
+  parts+=("$(printf '\033[01;34m%s\033[00m' "$m")")
+fi
 
 if [ -n "$week_frac" ] && [ "$week_frac" != "-" ]; then
   week=$(awk -v f="$week_frac" 'BEGIN { u = (1 - f) * 100; if (u < 0) u = 0; if (u > 100) u = 100; printf "%.0f", u }')
