@@ -4,6 +4,7 @@
 
 [`config.toml`](config.toml)
 
+- prefix: `ctrl+]` (기본값 `ctrl+b`)
 - navigate mode: spaces 목록 `j`/`k` 이동
 - `prefix+d`: detach (tmux와 동일)
 - `prefix+q`: pane 번호 표시 후 번호로 이동 ([herdr-display-panes](https://github.com/iai6203/herdr-display-panes) 플러그인)
