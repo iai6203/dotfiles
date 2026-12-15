@@ -6,6 +6,7 @@ Refer to the [documentation](https://lazyvim.github.io/installation) to get star
 ## Dependencies
 
 - [`im-select`](https://github.com/daipeihust/im-select)
+- [Node.js](https://nodejs.org) 22.12+ ([mdlens](https://github.com/iai6203/mdlens))
 
 ## Theme
 
