@@ -10,6 +10,10 @@ return {
     keys = {
       { "<leader>cp", "<cmd>MdlensToggle<cr>", ft = "markdown", desc = "Markdown Preview (mdlens)" },
     },
-    opts = { font = "JetBrainsMono Nerd Font" },
+    opts = {
+      theme = "dark",
+      font = "JetBrainsMono Nerd Font",
+      width = "wide",
+    },
   },
 }
