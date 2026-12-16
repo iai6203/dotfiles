@@ -23,7 +23,7 @@
   "markdown-preview.nvim": { "branch": "master", "commit": "a923f5fc5ba36a3b17e289dc35dc17f66d0548ee" },
   "mason-lspconfig.nvim": { "branch": "main", "commit": "761d376b5fbe6b21f659432ffadc1205c660176c" },
   "mason.nvim": { "branch": "main", "commit": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d" },
-  "mdlens.nvim": { "branch": "main", "commit": "b0c4632fda14378503775112458f69f7e71510df" },
+  "mdlens.nvim": { "branch": "main", "commit": "05cb2ed5b6202ff6fd344b3cb095825c3b4d93ad" },
   "mini.ai": { "branch": "main", "commit": "813d10a43d5d4eda4816e6a27eb6bf6250f75ea8" },
   "mini.diff": { "branch": "main", "commit": "92385df93f81a0934e50c03615865041bc074b28" },
   "mini.hipatterns": { "branch": "main", "commit": "012ae1f3070ad47973d09c730091be2ee4bef09c" },
