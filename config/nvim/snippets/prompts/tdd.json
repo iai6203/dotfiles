@@ -11,6 +11,10 @@
     "prefix": "tdd:green-handoff",
     "body": "/tdd:green-handoff"
   },
+  "tdd:green-pair": {
+    "prefix": "tdd:green-pair",
+    "body": "/tdd:green-pair ${1|claude,omp,agy|}$0"
+  },
   "tdd:green-review": {
     "prefix": "tdd:green-review",
     "body": "/tdd:green-review"
