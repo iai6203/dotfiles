@@ -124,12 +124,6 @@ export FZF_DEFAULT_OPTS=" \
 
 alias yz="yazi"
 alias lg="lazygit"
-alias ide="~/Scripts/ide.sh"
-alias grid="~/Scripts/grid.sh"
 alias t="~/Scripts/tmux-open.sh"
 alias tclean="~/Scripts/tmux-clean.sh"
-alias plan="plannotator"
-alias planr="plannotator review | pbcopy"
-alias planl="plannotator last | pbcopy"
-alias plant="plannotator-tui"
 
